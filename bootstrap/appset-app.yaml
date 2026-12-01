@@ -11,7 +11,7 @@ spec:
         repoURL: https://github.com/KubeEpi/kube-app.git
         revision: main
         directories:
-          - path: gitops/overlays/*
+          - path: envs/*
   template:
     metadata:
       name: "sample-app-{{.path.basename}}"
@@ -20,7 +20,10 @@ spec:
       source:
         repoURL: https://github.com/KubeEpi/kube-app.git
         targetRevision: main
-        path: "{{.path.path}}"
+        path: chart
+        helm:
+          valueFiles:
+            - "/envs/{{.path.basename}}/values.yaml"
       destination:
         server: https://kubernetes.default.svc
         namespace: "sample-app-{{.path.basename}}"

@@ -9,7 +9,7 @@ spec:
     - https://github.com/KubeEpi/kube-app.git
   destinations:
     - server: https://kubernetes.default.svc
-      namespace: sample-app
+      namespace: "sample-app-*"
   clusterResourceWhitelist:
     - group: ""
       kind: Namespace

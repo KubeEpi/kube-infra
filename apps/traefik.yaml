@@ -11,8 +11,14 @@ spec:
     targetRevision: "41.6.0"
     helm:
       valuesObject:
+        providers:
+          kubernetesIngress:
+            publishedService:
+              enabled: false
+            ingressEndpoint:
+              hostname: "localhost"
         service:
-          spec: 
+          spec:
             type: NodePort
         ports:
           web:

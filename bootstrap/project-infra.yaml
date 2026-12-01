@@ -8,6 +8,7 @@ spec:
   sourceRepos:
     - https://github.com/KubeEpi/kube-infra.git
     - https://traefik.github.io/charts
+    - https://bitnami.github.io/sealed-secrets
   destinations:
     - server: https://kubernetes.default.svc
       namespace: "*"
